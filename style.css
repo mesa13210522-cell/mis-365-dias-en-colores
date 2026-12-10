@@ -1,0 +1,87 @@
+
+body {
+    background-color: #e8f0ff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: #267B59;
+    font-size: 36px;
+}
+
+p {
+    color: #555555;
+    font-size: 18px;
+}
+
+#cuadricula {
+    display: grid;
+    grid-template-columns: repeat(35, 40px);
+    gap: 5px;
+}
+
+.cuadrado {
+    width: 40px;
+    height: 40px;
+    background-color: #eeeeee;
+    border: 1px solid #cccccc;
+    cursor: pointer;
+}
+
+#paleta {
+    display: block;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.color {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+}
+
+.color:nth-child(1) {
+    background-color: #e74c3c;
+}
+
+.color:nth-child(2) {
+    background-color: #f39c12;
+}
+
+.color:nth-child(3) {
+    background-color: #f1c40f;
+    color: black;
+}
+
+.color:nth-child(4) {
+    background-color: #a8d5a2;
+    color: black;
+}
+
+.color:nth-child(5) {
+    background-color: #27864b;
+}
+
+.cuadrado {
+    background-color: #eeeeee;
+    border: 1px solid #cccccc;
+    cursor: pointer;
+}
+
+.color.seleccionado {
+    outline: 3px solid black;
+    outline-offset: 2px;
+}
+
+.marca-agua {
+    text-align: right;
+    color: #999999;
+    opacity: 0.5;
+    font-size: 12px;
+    margin-top: 25px;
+    padding: 10px;
+}
