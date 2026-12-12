@@ -59,3 +59,13 @@ botones.forEach(function(boton) {
         boton.classList.add("seleccionado");
     });
 });
+const botonReiniciar = document.getElementById("reiniciar");
+
+botonReiniciar.addEventListener("click", function() {
+    const confirmar = confirm("¿Seguro que quieres borrar los colores de los 365 días?");
+
+    if (confirmar) {
+        localStorage.removeItem("mis365dias");
+        location.reload();
+    }
+});
