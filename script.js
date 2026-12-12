@@ -1,12 +1,20 @@
 
-const cuadricula = document.getElementById("cuadricula");
+const calendario = document.getElementById("calendario");
 const botones = document.querySelectorAll(".color");
 const significado = document.getElementById("significado");
+const botonReiniciar = document.getElementById("reiniciar");
 
-let colorSeleccionado = null;
+const ventanaNota = document.getElementById("ventana-nota");
+const tituloNota = document.getElementById("titulo-nota");
+const textoNota = document.getElementById("texto-nota");
+const botonCerrarNota = document.getElementById("cerrar-nota");
+const botonGuardarNota = document.getElementById("guardar-nota");
 
-// Recuperar los colores guardados
+let notasGuardadas = JSON.parse(localStorage.getItem("notas365")) || {};
+let diaSeleccionado = null;
+
 let diasGuardados = JSON.parse(localStorage.getItem("mis365dias")) || [];
+let colorSeleccionado = null;
 
 const significados = {
     "#e74c3c": "Día muy difícil",
@@ -16,40 +24,101 @@ const significados = {
     "#27864b": "Día excelente"
 };
 
-// Crear los 365 cuadrados
-for (let i = 0; i < 365; i++) {
-    const cuadrado = document.createElement("div");
+const meses = [
+    "Enero", "Febrero", "Marzo",
+    "Abril", "Mayo", "Junio",
+    "Julio", "Agosto", "Septiembre",
+    "Octubre", "Noviembre", "Diciembre"
+];
 
-    cuadrado.classList.add("cuadrado");
+const nombresDias = ["L", "M", "X", "J", "V", "S", "D"];
 
-    // Recuperar el color de este día
-    if (diasGuardados[i]) {
-        cuadrado.style.backgroundColor = diasGuardados[i];
-    }
+let numeroDia = 0;
 
-    // Cambiar el color al pulsar
-    cuadrado.addEventListener("click", function() {
-        if (colorSeleccionado !== null) {
-            cuadrado.style.backgroundColor = colorSeleccionado;
+meses.forEach(function(nombreMes, mes) {
+    const contenedorMes = document.createElement("div");
+    contenedorMes.classList.add("mes");
 
-            diasGuardados[i] = colorSeleccionado;
+    const titulo = document.createElement("h3");
+    titulo.textContent = nombreMes;
+    contenedorMes.appendChild(titulo);
 
-            // Guardar todos los colores
-            localStorage.setItem(
-                "mis365dias",
-                JSON.stringify(diasGuardados)
-            );
-        }
+    const diasMes = document.createElement("div");
+    diasMes.classList.add("dias-mes");
+
+    nombresDias.forEach(function(nombre) {
+        const encabezado = document.createElement("div");
+        encabezado.classList.add("nombre-dia");
+        encabezado.textContent = nombre;
+        diasMes.appendChild(encabezado);
     });
 
-    cuadricula.appendChild(cuadrado);
-}
+    const primerDia = new Date(2027, mes, 1).getDay();
+    const espacios = (primerDia + 6) % 7;
 
-// Seleccionar un color
+    for (let i = 0; i < espacios; i++) {
+        const espacio = document.createElement("div");
+        diasMes.appendChild(espacio);
+    }
+
+    const cantidadDias = new Date(2027, mes + 1, 0).getDate();
+
+    for (let dia = 1; dia <= cantidadDias; dia++) {
+        const casilla = document.createElement("div");
+        casilla.classList.add("dia");
+
+        const indice = numeroDia;
+
+        // Mostrar el número del día y la X si tiene nota
+        if (notasGuardadas[indice]) {
+            casilla.textContent = dia + " ×";
+        } else {
+            casilla.textContent = dia;
+        }
+
+        // Recuperar el color guardado
+        if (diasGuardados[indice]) {
+            casilla.style.backgroundColor = diasGuardados[indice];
+        }
+
+        casilla.addEventListener("click", function() {
+            if (colorSeleccionado !== null) {
+                casilla.style.backgroundColor = colorSeleccionado;
+                diasGuardados[indice] = colorSeleccionado;
+
+                localStorage.setItem(
+                    "mis365dias",
+                    JSON.stringify(diasGuardados)
+                );
+
+                colorSeleccionado = null;
+
+                botones.forEach(function(b) {
+                    b.classList.remove("seleccionado");
+                });
+
+            } else {
+                diaSeleccionado = indice;
+
+                tituloNota.textContent = "Nota del día " + dia;
+                textoNota.value = notasGuardadas[indice] || "";
+
+                ventanaNota.classList.remove("oculto");
+            }
+        });
+
+        diasMes.appendChild(casilla);
+        numeroDia++;
+    }
+
+    contenedorMes.appendChild(diasMes);
+    calendario.appendChild(contenedorMes);
+});
+
+// Seleccionar colores
 botones.forEach(function(boton) {
     boton.addEventListener("click", function() {
         colorSeleccionado = boton.dataset.color;
-
         significado.textContent = significados[colorSeleccionado];
 
         botones.forEach(function(b) {
@@ -59,13 +128,51 @@ botones.forEach(function(boton) {
         boton.classList.add("seleccionado");
     });
 });
-const botonReiniciar = document.getElementById("reiniciar");
 
+// Reiniciar colores y notas
 botonReiniciar.addEventListener("click", function() {
-    const confirmar = confirm("¿Seguro que quieres borrar los colores de los 365 días?");
+    const confirmar = confirm(
+        "¿Seguro que quieres borrar los colores y las notas de los 365 días?"
+    );
 
     if (confirmar) {
         localStorage.removeItem("mis365dias");
+        localStorage.removeItem("notas365");
         location.reload();
     }
 });
+
+// Guardar notas
+botonGuardarNota.addEventListener("click", function() {
+    if (diaSeleccionado !== null) {
+        const casillas = document.querySelectorAll(".dia");
+
+        if (textoNota.value.trim() !== "") {
+            notasGuardadas[diaSeleccionado] = textoNota.value;
+
+            casillas[diaSeleccionado].textContent =
+                (diaSeleccionado + 1) + " ×";
+
+        } else {
+            delete notasGuardadas[diaSeleccionado];
+
+            casillas[diaSeleccionado].textContent =
+                diaSeleccionado + 1;
+        }
+
+        localStorage.setItem(
+            "notas365",
+            JSON.stringify(notasGuardadas)
+        );
+
+        ventanaNota.classList.add("oculto");
+        diaSeleccionado = null;
+    }
+});
+
+// Cerrar notas sin guardar
+botonCerrarNota.addEventListener("click", function() {
+    ventanaNota.classList.add("oculto");
+    diaSeleccionado = null;
+});
+

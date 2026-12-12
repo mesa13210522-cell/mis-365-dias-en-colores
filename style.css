@@ -15,10 +15,41 @@ p {
     font-size: 18px;
 }
 
-#cuadricula {
+#calendario {
     display: grid;
-    grid-template-columns: repeat(35, 40px);
-    gap: 5px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+.mes {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mes h3 {
+    color: #267B59;
+    margin-bottom: 12px;
+}
+
+.dias-mes {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.dia {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eeeeee;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
 }
 
 .cuadrado {
@@ -99,4 +130,159 @@ p {
 
 #reiniciar:hover {
     background-color: #c0392b;
+}
+.nombre-dia {
+    font-size: 12px;
+    font-weight: bold;
+    color: #267B59;
+    text-align: center;
+    padding: 5px 0;
+}
+
+.dia {
+    min-width: 0;
+    font-weight: bold;
+}
+
+.mes {
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    #calendario {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    #calendario {
+        grid-template-columns: 1fr;
+    }
+}
+
+#ventana-nota {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#ventana-nota.oculto {
+    display: none;
+}
+
+.contenido-nota {
+    background-color: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.contenido-nota h2 {
+    color: #267B59;
+    margin-top: 0;
+}
+
+#texto-nota {
+    width: 100%;
+    height: 130px;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.botones-nota {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.botones-nota button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#cerrar-nota {
+    background-color: #dddddd;
+    color: #333333;
+}
+
+#guardar-nota {
+    background-color: #27864b;
+    color: white;
+}
+
+/* Adaptación para teléfonos */
+@media (max-width: 700px) {
+    #calendario {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .mes {
+        min-width: 0;
+        padding: 8px;
+    }
+
+    .dias-mes {
+        gap: 3px;
+    }
+
+    .dia,
+    .nombre-dia {
+        min-width: 0;
+        font-size: 12px;
+    }
+}
+
+/* Teléfonos pequeños */
+@media (max-width: 450px) {
+    #calendario {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .mes {
+        padding: 12px;
+    }
+
+    .dia,
+    .nombre-dia {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    #paleta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #reiniciar {
+        max-width: 100%;
+    }
 }
